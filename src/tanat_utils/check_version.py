@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """
 Check for the latest version of a package on PyPI and warn if an update is available.
+
+The check is skipped when the environment variable ``TANAT_NO_VERSION_CHECK``
+is set to ``"1"``, or when the ``CI`` variable is defined (whatever its value).
+Network and HTTP errors are never raised: the check is silently abandoned.
 """
 
+import http.client
 import json
-import urllib.error
+import os
 import urllib.request
 import warnings
 from importlib.metadata import PackageNotFoundError, version
@@ -17,7 +22,12 @@ def _parse_version(v: str) -> tuple:
 def check_latest_version(package_name: str):
     """
     Check for the latest version of a package on PyPI and warn if an update is available.
+
+    Skipped when ``TANAT_NO_VERSION_CHECK=1`` or when ``CI`` is defined.
+    Network, HTTP and parsing errors are silently ignored.
     """
+    if os.environ.get("TANAT_NO_VERSION_CHECK") == "1" or "CI" in os.environ:
+        return
     try:
         current = version(package_name)
         with urllib.request.urlopen(
@@ -33,7 +43,8 @@ def check_latest_version(package_name: str):
             )
     except (
         PackageNotFoundError,
-        urllib.error.URLError,
+        OSError,
+        http.client.HTTPException,
         json.JSONDecodeError,
         KeyError,
         ValueError,
