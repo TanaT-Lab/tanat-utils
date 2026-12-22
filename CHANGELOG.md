@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.1.1] - December 2026
+
+### Fixed
+- `check_latest_version`: read timeouts and HTTP errors no longer escape the function (refs #1).
+
+### Added
+- `TANAT_NO_VERSION_CHECK=1` and `CI` (when defined) skip the version check.
+
 ## [v0.1.0] - June 2026
 
 **Version check utility**
