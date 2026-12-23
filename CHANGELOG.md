@@ -6,6 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 - `check_latest_version`: read timeouts and HTTP errors no longer escape the function (refs #1).
+- `scripts/extract_changelog.sh`: release notes now hold only the tagged version's section (exact version match, stop at the next `##` header); aligned with TanaT's copy (refs #11).
 
 ### Added
 - `TANAT_NO_VERSION_CHECK=1` and `CI` (when defined) skip the version check.
