@@ -45,4 +45,5 @@ VERSION_TUPLE = {version_tuple!r}
 test = [
     "pytest",
     "pytest-cov",
+    "pytest-xdist",
 ]

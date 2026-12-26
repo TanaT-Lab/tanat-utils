@@ -12,7 +12,6 @@ Verifies that classes can inherit from both mixins:
 import pickle
 import json
 
-import pytest
 from pydantic import BaseModel
 
 from tanat_utils import settings_dataclass, Cachable, CachableSettings

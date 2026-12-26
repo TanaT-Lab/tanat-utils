@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.1.2] - December 2026
+
+### Changed
+- CI now calls the shared TanaT-Lab reusable workflows pinned `@v1` (lint with ruff, tests, publish, release). `scripts/extract_changelog.sh` was removed: the release workflow brings its own (refs #12).
+
 ## [v0.1.1] - December 2026
 
 ### Fixed

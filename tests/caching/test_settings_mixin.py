@@ -9,8 +9,6 @@ Verifies:
 
 import json
 
-import pytest
-
 from tanat_utils import settings_dataclass, SettingsMixin
 
 # =============================================================================
