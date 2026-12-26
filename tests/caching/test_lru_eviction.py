@@ -158,9 +158,6 @@ class TestMainCacheLRU:
         for i in range(4):
             processor.compute(i)
 
-        # Track results before/after to detect evictions
-        evicted_args = []
-
         for i in range(4, 8):
             # Check which args are still cached (no recompute)
             cached_before = []

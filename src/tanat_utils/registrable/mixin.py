@@ -207,9 +207,7 @@ class Registrable:
     # -------------------------------------------------------------------------
 
     @classmethod
-    def __get_pydantic_core_schema__(
-        cls, source_type, handler
-    ):  # pylint: disable=unused-argument
+    def __get_pydantic_core_schema__(cls, source_type, handler):  # pylint: disable=unused-argument
         """
         Allow Pydantic to validate Registrable subclasses.
 
